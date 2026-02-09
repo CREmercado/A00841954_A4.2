@@ -14,7 +14,14 @@ Colección de utilidades en Python para procesamiento de texto y análisis estad
 
 # Notas Importantes
 
+- En `compute_statistics.py` se calculan cinco medidas estadísticas descriptivas. En particular, para la desviación estándar se utiliza como base el cálculo de la varianza poblacional, mientras que para la varianza se emplea la varianza muestral. Esto se debe a que, en los **Test Cases**, los resultados esperados se ajustan a dichos cálculos (desviación estándar basada en varianza poblacional y varianza basada en varianza muestral).
+
+  Sin embargo, el Dr. Gerardo compartió material durante la semana indicando: "Desviación estándar poblacional, varianza poblacional". No obstante, los **Test Cases** proporcionados en ese mismo material no seguían esta lógica, sino que correspondían a la desviación estándar basada en varianza poblacional y a la varianza basada en varianza muestral.
+
+  Por lo tanto, para garantizar la compatibilidad entre los resultados obtenidos en este trabajo y los valores esperados en los **Test Cases**, **se optó por implementar la desviación estándar basada en varianza poblacional y la varianza basada en varianza muestral**.
+
 - En `compute_statistics.py` se usa `float` para el tratamiento numérico. Las salidas se formatean mostrando hasta los 15 primeros dígitos significativos cuando aplica (esto facilita la comparación con los ejemplos de los test cases y con exportes desde hojas de cálculo Excel).
+
 - En `tests/P2` se detectó que el primer caso (`TC1`) de prueba original contenía dos entradas concatenadas en la misma columna. Para mantener la trazabilidad se separó ese caso en dos pruebas distintas y se alojaron como `tests/P2/TC0.txt` y `tests/P2/TC1.txt` según la reorganización aplicada.
 
 ## Uso
